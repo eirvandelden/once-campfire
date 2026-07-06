@@ -135,7 +135,7 @@ GIT
       zeitwerk (~> 2.6)
 
 GEM
-  remote: https://rubygems.org/
+  remote: https://gem.coop/
   specs:
     action_text-trix (2.1.21)
       railties
@@ -180,6 +180,7 @@ GEM
     debug (1.11.1)
       irb (~> 1.10)
       reline (>= 0.3.8)
+    dotenv (3.2.0)
     drb (2.2.3)
     erb (6.0.7)
     erubi (1.13.1)
@@ -254,6 +255,7 @@ GEM
       timeout
     net-smtp (0.5.2)
       net-protocol
+    net-ssh (7.3.3)
     nio4r (2.7.5)
     nokogiri (1.19.7-aarch64-linux-gnu)
       racc (~> 1.4)
@@ -265,8 +267,8 @@ GEM
       racc (~> 1.4)
     openssl (4.0.2)
     ostruct (0.6.3)
-    parallel (1.27.0)
-    parser (3.3.9.0)
+    parallel (2.1.0)
+    parser (3.3.11.1)
       ast (~> 2.4.1)
       racc
     platform_agent (1.0.1)
@@ -372,7 +374,7 @@ GEM
       rubocop-performance (>= 1.24)
       rubocop-rails (>= 2.30)
     ruby-progressbar (1.13.0)
-    ruby-vips (2.2.5)
+    ruby-vips (2.3.0)
       ffi (~> 1.12)
       logger
     ruby2_keywords (0.0.5)
@@ -481,6 +483,9 @@ DEPENDENCIES
   turbo-rails!
   web-push
   webmock
+
+RUBY VERSION
+   ruby 4.0.5p0
 
 BUNDLED WITH
   4.0.13

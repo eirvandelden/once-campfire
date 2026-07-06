@@ -23,6 +23,8 @@ class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
     options.add_argument "--force-prefers-reduced-motion"
     options.add_argument "--use-fake-device-for-media-stream"
     options.add_argument "--use-fake-ui-for-media-stream"
+    chrome_binary = ENV["GOOGLE_CHROME_BIN"] || Dir[File.expand_path("~/.cache/selenium/chrome/mac-*/**/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing")].max
+    options.binary = chrome_binary if chrome_binary
   end
 
   include SystemTestHelper
