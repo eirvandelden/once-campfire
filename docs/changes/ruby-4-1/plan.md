@@ -1,6 +1,6 @@
 # Plan: Ruby 4.0 to 4.1.0
 
-Status: accepted (2026-12-27)
+Status: accepted (2026-12-29)
 Delivery: autonomous
 Codex: no
 Reference: ~/.agents/campaigns/ruby-4-1/reference-plan.md @ defbf5f75c26
@@ -38,12 +38,10 @@ Etienne approves or declines edits to Dockerfiles and workflows for this campaig
 
 ## Repository facts
 
-- Ruby: `.ruby-version` holds `4.0.10`. The `Gemfile` reads it with `ruby file: ".ruby-version"`. The `Dockerfile` sets `ARG RUBY_VERSION=4.0.10`.
-- Workflows: `.github/workflows/ci.yml` (jobs `scan`, `lint`, `herb`, `lint-actions`, `test`, `test_system`) and `.github/workflows/publish-image.yml`. Every `ruby/setup-ruby` step reads `.ruby-version`.
-- Test commands: `bin/rails test`, `bin/rails test:system`, `env RAILS_ENV=test bin/rails db:seed:replant`.
-- Lint and security commands: `bin/rubocop`, `actionlint`, `zizmor .`, `bin/bundler-audit`, `bin/importmap audit`, `bin/brakeman --quiet --no-pager --exit-on-warn --exit-on-error`.
-- `bin/ci` runs all of these through `config/ci.rb`.
-- Remotes: `origin` is the personal fork; `upstream` is `basecamp/once-campfire` and is never pushed to.
+- Ruby today: 4.0.10 in `.ruby-version` (the Gemfile reads it with `ruby file: ".ruby-version"`); the Dockerfile sets `ARG RUBY_VERSION`.
+- Tests: `bin/rails test`, then `bin/rails test:system`. Full local CI: `bin/ci` (`config/ci.rb`).
+- Lint and audit: `bin/rubocop`, `actionlint`, `zizmor .`, `bin/bundler-audit`, `bin/importmap audit`, `bin/brakeman --quiet --no-pager --exit-on-warn --exit-on-error`.
+- CI workflows: `.github/workflows/ci.yml` (jobs `scan`, `lint`, `herb`, `lint-actions`, `test`, `test_system`; all use `ruby-version: .ruby-version`) and `.github/workflows/publish-image.yml` (image build).
 
 ## Critique
 
